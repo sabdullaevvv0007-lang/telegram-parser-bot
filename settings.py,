@@ -1,0 +1,10 @@
+
+CITY = "Челябинск"
+REGION = "Челябинская область"
+COUNTRY = "Россия"
+
+MIN_PROFIT_PERCENT = 20
+
+SEARCH_INTERVAL = 300
+
+NOTIFY_ONLY_MATCHES = True

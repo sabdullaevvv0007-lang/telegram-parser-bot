@@ -1,12 +1,16 @@
 
 import asyncio
 import os
-from aiogram import Bot, Dispatcher
+
+from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart
 from aiogram.types import Message
-from dotenv import load_dotenv
 
-load_dotenv()
+from keyboard import (
+    main_keyboard,
+    categories_keyboard,
+    platforms_keyboard
+)
 
 TOKEN = os.getenv("BOT_TOKEN")
 
@@ -18,9 +22,62 @@ dp = Dispatcher()
 async def start(message: Message):
     await message.answer(
         "Привет! 👋\n\n"
-        "Я бот для поиска выгодных объявлений.\n"
-        "Скоро здесь появится поиск по Авито, Юле, Дрому и другим площадкам.\n\n"
-        "Бот находится в тестовом режиме."
+        "Я твой помощник по поиску выгодных объявлений.\n"
+        "Выбирай нужный раздел в меню ниже.",
+        reply_markup=main_keyboard
+    )
+
+
+@dp.message(F.text == "📱 Категории")
+async def categories(message: Message):
+    await message.answer(
+        "Выбери категорию товаров:",
+        reply_markup=categories_keyboard
+    )
+
+
+@dp.message(F.text == "🌐 Площадки")
+async def platforms(message: Message):
+    await message.answer(
+        "Выбери площадки для поиска:",
+        reply_markup=platforms_keyboard
+    )
+
+
+@dp.message(F.text == "⬅️ Назад")
+async def back(message: Message):
+    await message.answer(
+        "Главное меню:",
+        reply_markup=main_keyboard
+    )
+
+
+@dp.message(F.text == "🔎 Начать поиск")
+async def search(message: Message):
+    await message.answer(
+        "Поиск пока настраивается. Скоро здесь появятся объявления!"
+    )
+
+
+@dp.message(F.text == "💰 Настройки цены")
+async def price(message: Message):
+    await message.answer(
+        "Настройки цены скоро будут доступны."
+    )
+
+
+@dp.message(F.text == "🔔 Уведомления")
+async def notifications(message: Message):
+    await message.answer(
+        "Уведомления будут приходить только по подходящим объявлениям."
+    )
+
+
+@dp.message(F.text == "ℹ️ Помощь")
+async def help_command(message: Message):
+    await message.answer(
+        "Выбирай категорию, площадки и настройки цены.\n"
+        "Я буду присылать подходящие предложения."
     )
 
 
